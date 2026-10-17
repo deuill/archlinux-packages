@@ -10,18 +10,10 @@ if [ -e $HOME/.config/fish/config.local ]
 end
 
 # Set default theme.
-source $HOME/.config/fish/themes/boxfish.fish
+source $HOME/.config/fish/themes/deuill-mono.fish
 
 # Custom function definitions.
 source $HOME/.config/fish/functions/*.fish
-
-# Custom aliases.
-alias dot 'git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
-
-# Set TERM='xterm' for SSH connections.
-function ssh -w ssh
-    env TERM=xterm ssh $argv
-end
 
 # Defaults for GPG.
 set -e SSH_AGENT_PID

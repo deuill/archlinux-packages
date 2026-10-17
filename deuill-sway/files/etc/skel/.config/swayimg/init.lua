@@ -10,7 +10,7 @@ swayimg.imagelist.enable_adjacent(true) -- add adjacent files from same dir
 swayimg.imagelist.enable_fsmon(true)    -- enable file system monitoring
 
 -- Text overlay configuration
-swayimg.text.set_font("Iosevka")        -- font name
+swayimg.text.set_font("Iosevka Slab")   -- font name
 swayimg.text.set_size(12)               -- font size in pixels
 swayimg.text.set_spacing(0)             -- line spacing
 swayimg.text.set_padding(10)            -- padding from window edge
@@ -45,7 +45,7 @@ end)
 
 -- Gallery mode
 swayimg.gallery.set_thumb_size(300)              -- thumbnail size in pixels
-swayimg.gallery.set_border_color(0xffab4642)     -- border color for selected thumbnail
+swayimg.gallery.set_border_color(0xffab4649)     -- border color for selected thumbnail
 swayimg.gallery.set_selected_scale(1.15)         -- scale for selected thumbnail
 swayimg.gallery.set_selected_color(0xff333333)   -- background color for selected thumbnail
 swayimg.gallery.set_unselected_color(0xff202020) -- background color for unselected thumbnail

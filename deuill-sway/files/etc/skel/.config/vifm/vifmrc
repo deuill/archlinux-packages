@@ -5,6 +5,9 @@
 " Default editor.
 set vicmd='#editor#run emacs'
 
+" Default shell
+let $SHELL='/usr/bin/fish'
+
 " This makes vifm perform file operations on its own instead of relying on
 " standard utilities like `cp`.  While using `cp` and alike is a more universal
 " solution, it's also much slower when processing large amounts of files and
@@ -74,7 +77,7 @@ set previewoptions=hardgraphicsclear
 set statusline="  Hint: %z%= %A %10u:%-7g %15s %20d  "
 
 " List of color schemes to try (picks the first one supported by the terminal)
-colorscheme Base16-Default-Dark
+colorscheme Deuill-Mono
 
 " ------------------------------------------------------------------------------
 " Bookmarks
@@ -128,7 +131,7 @@ fileviewer ../ tree %c -C -L 1
 " Documents
 fileviewer {*.pdf,*.epub},<application/pdf>
          \ timeout 5s
-         \ mutool draw -P -i -q  -F png -o - %c 1 2>/dev/null |
+         \ mutool draw -i -q  -F png -o - %c 1 2>/dev/null |
          \ chafa --polite on --preprocess on %pd 2>/dev/null
 fileviewer {*.docx,*.rtf,*.odt,*.xls,*.xlsx}
          \ timeout 5s
@@ -172,7 +175,7 @@ fileviewer {*.avi,*.mp4,*.ogv,*.mkv,*.mpeg,*.webm,*.m4v,},<video/*>
 " Code & Data
 fileviewer {*.json},<text/*>
          \ timeout 5s
-         \ highlight --out-format truecolor --style base16/default-dark %c
+         \ highlight --out-format ansi %c
 filetype {*.json},<text/*>
          \ emacs --no-window-system %c 2>/dev/null
 
