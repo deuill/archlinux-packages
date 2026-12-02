@@ -178,6 +178,9 @@ fileviewer {*.json},<text/*>
          \ highlight --out-format ansi %c
 filetype {*.json},<text/*>
          \ emacs --no-window-system %c 2>/dev/null
+fileviewer {*.db,*.sqlite},<application/vnd.sqlite3>
+         \ timeout 5s
+         \ sh -c 'for t in $(sqlite3 %c .tables); do sqlite3 -line %c "SELECT * FROM $t LIMIT 100"; done'
 
 " Object
 filetype {*.o},<application/x-object> nm %f | less

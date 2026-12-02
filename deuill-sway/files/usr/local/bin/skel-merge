@@ -35,7 +35,7 @@ function file-print-diff() {
 # Merges differences between two files.
 function file-merge-diff() {
 	local target="$1" source="$2"
-	diff --unified --color=never "$target" "$source" | patch --quiet --read-only fail --directory / --strip 0 --backup --reject-file - "$target"
+	diff --unified --color=never "$target" "$source" | patch --quiet --version-control none --read-only fail --directory / --strip 0 --reject-file - "$target"
 }
 
 # Asks for a "yes/no" response, defaulting to "no". First parameter is a human-readable prompt.
