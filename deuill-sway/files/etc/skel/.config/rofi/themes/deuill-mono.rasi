@@ -1,3 +1,7 @@
+// -------------
+// GLOBAL STYLES
+// -------------
+
 * {
     background:        #0a0b08;
     foreground:        #e0dcd7;
@@ -31,6 +35,136 @@
     red:     #ab4649;
 
     spacing: 2;
+}
+
+// ------
+// WINDOW
+// ------
+
+window {
+    background-color: var(background);
+    border:           0;
+    location:         north;
+    min-height:       25px;
+    width:            100%;
+}
+
+mainbox {
+    padding: 0;
+    border:  0;
+}
+
+@media (enabled: env(ROFI_HORIZONTAL, false)) {
+    mainbox {
+        orientation: horizontal;
+    }
+}
+
+scrollbar {
+    width:        5px;
+    padding:      0 0 0 5px;
+    handle-width: 5px;
+    border:       0;
+    handle-color: #ab4649;
+}
+
+// -----
+// INPUT
+// -----
+
+inputbar {
+    children:   [entry, num-filtered-rows, textbox-num-sep, num-rows, case-indicator];
+    padding:    5px 8px;
+    spacing:    0;
+    text-color: var(normal-foreground);
+    width:      12em;
+}
+
+@media (enabled: env(ROFI_HORIZONTAL, false)) {
+    inputbar {
+        enabled: false;
+    }
+}
+
+prompt {
+    spacing:    0;
+    text-color: var(normal-foreground);
+}
+
+entry {
+    padding: 0;
+    placeholder-color: var(lightbg);
+    placeholder: "Type to search or filter…";
+    spacing: 0;
+    text-color: var(normal-foreground);
+}
+
+num-filtered-rows {
+    expand:     false;
+    text-color: var(lightbg);
+}
+
+num-rows {
+    expand:     false;
+    text-color: var(lightbg);
+}
+
+textbox-num-sep {
+    expand:     false;
+    str:        "/";
+    text-color: var(lightbg);
+}
+
+textbox-prompt-colon {
+    expand:     false;
+    margin:     0 0.3em 0 0;
+    str:        ":";
+    text-color: inherit;
+}
+
+mode-switcher {
+    border: 0;
+}
+
+case-indicator {
+    spacing:    0;
+    text-color: var(normal-foreground);
+}
+
+// -------
+// MESSAGE
+// -------
+
+message {
+    background-color: var(background);
+    border-color:     var(separatorcolor);
+    border:           0;
+    padding:          5px;
+}
+
+textbox {
+    text-color: var(foreground);
+}
+
+// ---------
+// LIST VIEW
+// ---------
+
+listview {
+    border:       0;
+    fixed-height: false;
+    dynamic:      true;
+    layout:       vertical;
+    lines:        10;
+    padding:      0;
+    scrollbar:    false;
+    spacing:      5;
+}
+
+@media (enabled: env(ROFI_HORIZONTAL, false)) {
+    listview {
+        layout: horizontal;
+    }
 }
 
 element {
@@ -97,64 +231,13 @@ element-icon {
     text-color:       inherit;
 }
 
-window {
-    background-color: var(background);
-    border:           0;
-    location:         north;
-    min-height:       25px;
-    width:            100%;
-    y-offset:         -25px;
-}
-
-mainbox {
-    padding: 0;
-    border:  0;
-}
-
-@media (enabled: env(ROFI_HORIZONTAL, false)) {
-    mainbox {
-        orientation: horizontal;
-    }
-}
-
-message {
-    padding:      5px;
-    border-color: var(separatorcolor);
-    border:       0px;
-}
-
-textbox {
-    text-color: var(foreground);
-}
-
-listview {
-    border:       0;
-    fixed-height: false;
-    dynamic:      true;
-    layout:       vertical;
-    lines:        10;
-    padding:      0;
-    scrollbar:    false;
-    spacing:      5;
-}
-
-@media (enabled: env(ROFI_HORIZONTAL, false)) {
-    listview {
-        layout: horizontal;
-    }
-}
-
-scrollbar {
-    width:        5px;
-    padding:      0 0 0 5px;
-    handle-width: 5px;
-    border:       0;
-    handle-color: #ab4649;
-}
+// ---------------------
+// MODE SWITCHER
+// ---------------------
 
 sidebar {
     border-color: var(separatorcolor);
-    border:       2px dash 0px 0px;
+    border:       2px dash 0 0;
 }
 
 button {
@@ -165,63 +248,4 @@ button {
 button selected {
     background-color: var(selected-normal-background);
     text-color:       var(selected-normal-foreground);
-}
-
-num-filtered-rows {
-    expand:     false;
-    text-color: var(lightbg);
-}
-
-num-rows {
-    expand:     false;
-    text-color: var(lightbg);
-}
-
-textbox-num-sep {
-    expand:     false;
-    str:        "/";
-    text-color: var(lightbg);
-}
-
-inputbar {
-    children:   [entry, num-filtered-rows, textbox-num-sep, num-rows, case-indicator];
-    padding:    5px 8px;
-    spacing:    0;
-    text-color: var(normal-foreground);
-    width:      12em;
-}
-
-@media (enabled: env(ROFI_HORIZONTAL, false)) {
-    inputbar {
-        children:   [entry, case-indicator];
-    }
-}
-
-case-indicator {
-    spacing:    0;
-    text-color: var(normal-foreground);
-}
-
-entry {
-    padding: 0;
-    placeholder-color: var(lightbg);
-    placeholder: "Type to search or filter…";
-    spacing: 0;
-    text-color: var(normal-foreground);
-}
-
-prompt {
-    spacing:    0;
-    text-color: var(normal-foreground);
-}
-
-textbox-prompt-colon {
-    expand:     false;
-    margin:     0 0.3em 0 0;
-    str:        ":";
-    text-color: inherit;
-}
-
-mode-switcher {
-    border: 0px;
 }

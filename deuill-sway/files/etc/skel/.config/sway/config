@@ -244,10 +244,10 @@ bindsym --to-code {
 
 # Color names.
 set {
-    $background #0a0b08
-    $foreground #e0dcd7
-    $unfocused  #4e4b47
-    $urgent     #ab4649
+    $background  #0a0b08
+    $foreground  #e0dcd7
+    $unfocused   #4e4b47
+    $urgent      #ab4649
 }
 
 # Default font.
@@ -335,6 +335,10 @@ mode $mousekeys bindsym --to-code {
 
     Escape mode "default"
 }
+
+# ----------
+# STATUS BAR
+# ----------
 
 bar {
     swaybar_command waybar

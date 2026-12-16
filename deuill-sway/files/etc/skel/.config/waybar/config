@@ -1,5 +1,6 @@
 {
 	"layer": "bottom",
+	"height": 25,
 	"modules-left": [
 		"sway/window",
 		"mpd",
